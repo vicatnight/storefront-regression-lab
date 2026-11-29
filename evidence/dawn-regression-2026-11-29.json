@@ -1,0 +1,39 @@
+{
+  "sourceSha256": "aac169636e4bea2fe681b2263bc83126c816976cb434a8409a0b3c3dc1b4dd7f",
+  "result": "PASS",
+  "cases": [
+    {
+      "before": {
+        "failure": "network",
+        "errorWrapperHidden": true,
+        "message": "",
+        "buttonDisabled": false,
+        "fetchCount": 1
+      },
+      "after": {
+        "failure": "network",
+        "errorWrapperHidden": false,
+        "message": "Unable to update the cart. Check your cart before trying again.",
+        "buttonDisabled": false,
+        "fetchCount": 1
+      }
+    },
+    {
+      "before": {
+        "failure": "invalid-json",
+        "errorWrapperHidden": true,
+        "message": "",
+        "buttonDisabled": false,
+        "fetchCount": 1
+      },
+      "after": {
+        "failure": "invalid-json",
+        "errorWrapperHidden": false,
+        "message": "Unable to update the cart. Check your cart before trying again.",
+        "buttonDisabled": false,
+        "fetchCount": 1
+      }
+    }
+  ],
+  "scope": "Source-level synthetic regression only; no merchant store or browser tested."
+}
