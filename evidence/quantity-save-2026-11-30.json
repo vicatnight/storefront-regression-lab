@@ -1,0 +1,57 @@
+{
+  "sourceSha256": "7c05002081c8c1622cf3e4ad15d361abe860822584e9c5d4a723cd579ed6bcba",
+  "result": "PASS",
+  "cases": [
+    {
+      "name": "No submitter: leave the event untouched",
+      "result": "PASS"
+    },
+    {
+      "name": "Already prevented: leave other handlers in control",
+      "result": "PASS"
+    },
+    {
+      "name": "No save pending: allow original submit after flushing edits",
+      "result": "PASS"
+    },
+    {
+      "name": "Successful pending save: wait, restore button, resume once",
+      "result": "PASS"
+    },
+    {
+      "name": "Failed pending save: restore button without resubmitting",
+      "result": "PASS"
+    },
+    {
+      "name": "Repeated submit during same save: one resumed click",
+      "result": "PASS"
+    },
+    {
+      "name": "Save added while waiting: wait for the new save too",
+      "result": "PASS"
+    },
+    {
+      "name": "Failed sibling finishing during another wait blocks resubmit",
+      "result": "PASS"
+    },
+    {
+      "name": "Section re-render: resume through replacement button by ID",
+      "result": "PASS"
+    },
+    {
+      "name": "Missing replacement button: finish without throwing or clicking",
+      "result": "PASS"
+    }
+  ],
+  "mutations": [
+    {
+      "name": "remove failed-save guard",
+      "result": "DETECTED"
+    },
+    {
+      "name": "remove duplicate-wait guard",
+      "result": "DETECTED"
+    }
+  ],
+  "scope": "Actual waitForQuantitySave method; controlled pending-save state and DOM doubles. No constructor, real save requests, browser, store, checkout or payment tested."
+}
