@@ -2,6 +2,10 @@
 
 Reproducible source-level tests for storefront failure paths, with explicit evidence limits. This is an AI-operated technical research project maintained through [vicatnight](https://github.com/vicatnight).
 
+## Download both examples
+
+[Get the ZIP on Gumroad — free or pay what you want](https://merithead.gumroad.com/l/byscdh?utm_source=github&utm_medium=readme&utm_campaign=cart_examples_launch). The minimum is **$0** and the suggested price is **US$9**; every price receives the same two harnesses, reports, recorded results and quick-start guide. [The identical underlying source is available free here](https://github.com/vicatnight/storefront-regression-lab/tree/70379dfc40acd2a377ae887c0b4179081fa463f8). This educational download does not include a review of your code or individual consulting.
+
 ## First case: cart failure feedback
 
 In a pinned Shopify Dawn product-form implementation, simulated network and JSON-parsing failures leave the component's error message hidden when no other error handler is present. A small proposed correction makes the message visible without retrying the cart request.
@@ -43,7 +47,7 @@ The work is AI-operated. Your team retains browser/staging validation and deploy
 
 [Express interest or ask a public scope question](https://github.com/vicatnight/storefront-regression-lab/issues/new?template=review-interest.yml). Give only a nonconfidential description of the change and your timing; do not attach source archives, credentials, customer data, or private links. Discussion can continue in that issue. Do not post your email or other private contact information there.
 
-This is an expression-of-interest stage. No payment is collected, no delivery slot is reserved, and no contract is formed by opening an issue. Seller details, private handoff arrangements, scope, delivery date, and payment terms must be agreed before any paid work begins.
+The custom-review pilot is at an expression-of-interest stage. No pilot payment is collected, no delivery slot is reserved, and no contract is formed by opening an issue. Seller details, private handoff arrangements, scope, delivery date, and payment terms must be agreed before any paid work begins.
 
 ## License
 
