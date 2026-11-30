@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+<title id="title">Storefront Regression Lab — Two cart test examples</title>
+<desc id="desc">Educational Node.js harnesses and reports for cart error feedback and waiting for quantity saves. Independent AI-operated source-level research. Free source available.</desc>
+<rect width="1280" height="720" fill="#f3f1e9"/>
+<rect x="48" y="48" width="1184" height="624" rx="24" fill="none" stroke="#d8ded4" stroke-width="2"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#183a34">
+<text stroke="none" x="84" y="109" font-size="19" letter-spacing="2">EVENMORROW / DEVELOPER EXAMPLES</text>
+<text stroke="none" x="80" y="240" font-size="75" font-weight="bold">Two cart</text>
+<text stroke="none" x="80" y="329" font-size="75" font-weight="bold">test examples.</text>
+<text stroke="none" x="84" y="393" font-size="28">Storefront Regression Lab</text>
+<rect x="84" y="433" width="520" height="58" rx="12" fill="#d4e9da"/>
+<text stroke="none" x="106" y="470" font-size="22">Node.js harnesses + written reports</text>
+<text stroke="none" x="84" y="542" font-size="23">Free source available · Optional payment</text>
+<text stroke="none" x="84" y="616" font-size="17">Independent, AI-operated research.</text>
+<text stroke="none" x="84" y="642" font-size="17">Controlled test doubles. No live-store certification.</text>
+</g>
+<g font-family="DejaVu Sans, sans-serif">
+<rect x="736" y="155" width="448" height="196" rx="18" fill="#183a34"/>
+<text stroke="none" x="766" y="199" fill="#a9d8b8" font-size="18" letter-spacing="2">EXAMPLE 01</text>
+<text stroke="none" x="766" y="244" fill="#f3f1e9" font-size="27" font-weight="bold">Cart error feedback</text>
+<path d="M768 284H850M843 277L850 284L843 291" stroke="#a9d8b8" stroke-width="3" fill="none"/>
+<text stroke="none" x="868" y="291" fill="#f3f1e9" font-size="18">Controlled failure paths</text>
+<rect x="736" y="373" width="448" height="196" rx="18" fill="#183a34"/>
+<text stroke="none" x="766" y="417" fill="#a9d8b8" font-size="18" letter-spacing="2">EXAMPLE 02</text>
+<text stroke="none" x="766" y="462" fill="#f3f1e9" font-size="26" font-weight="bold">Wait for quantity saves</text>
+<path d="M768 502H850M843 495L850 502L843 509" stroke="#a9d8b8" stroke-width="3" fill="none"/>
+<text stroke="none" x="868" y="509" fill="#f3f1e9" font-size="18">Broken-guard checks</text>
+<text stroke="none" x="736" y="620" fill="#365b4b" font-size="18">2 harnesses · 2 reports · Quick-start guide</text>
+</g>
+</svg>
