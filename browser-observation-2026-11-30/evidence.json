@@ -1,0 +1,91 @@
+{
+  "product": "theme-dawn-demo.myshopify.com/products/helix-denim",
+  "browser": "158.0.8127.88",
+  "source": [
+    {
+      "host_path": "theme-dawn-demo.myshopify.com/cdn/shop/t/53/assets/product-form.js",
+      "public_asset_version": [
+        "82553749319723712671720118919"
+      ],
+      "sha256": "e4fa835ea6c10f6be8f69d39204753c8a61ca1121bb7264c2004ac9381da6b91",
+      "matches_pinned": false,
+      "bytes": 3490
+    }
+  ],
+  "results": [
+    {
+      "case": "network",
+      "cart_add_interceptions": 1,
+      "before": {
+        "hideErrors": false,
+        "wrapperExists": true,
+        "wrapperHiddenAttribute": true,
+        "wrapperVisible": false,
+        "message": "",
+        "buttonDisabled": false,
+        "buttonAriaDisabled": null,
+        "buttonLoading": false,
+        "spinnerHidden": true,
+        "standardEventsAvailable": false
+      },
+      "after": {
+        "hideErrors": false,
+        "wrapperExists": true,
+        "wrapperHiddenAttribute": true,
+        "wrapperVisible": false,
+        "message": "",
+        "buttonDisabled": false,
+        "buttonAriaDisabled": null,
+        "buttonLoading": false,
+        "spinnerHidden": true,
+        "standardEventsAvailable": false
+      },
+      "browser_error_classes": {
+        "Other browser error (message omitted)": 2,
+        "Resource error: ERR_FAILED": 1,
+        "TypeError: Failed to fetch": 1
+      }
+    },
+    {
+      "case": "invalid_json",
+      "cart_add_interceptions": 1,
+      "before": {
+        "hideErrors": false,
+        "wrapperExists": true,
+        "wrapperHiddenAttribute": true,
+        "wrapperVisible": false,
+        "message": "",
+        "buttonDisabled": false,
+        "buttonAriaDisabled": null,
+        "buttonLoading": false,
+        "spinnerHidden": true,
+        "standardEventsAvailable": false
+      },
+      "after": {
+        "hideErrors": false,
+        "wrapperExists": true,
+        "wrapperHiddenAttribute": true,
+        "wrapperVisible": false,
+        "message": "",
+        "buttonDisabled": false,
+        "buttonAriaDisabled": null,
+        "buttonLoading": false,
+        "spinnerHidden": true,
+        "standardEventsAvailable": false
+      },
+      "browser_error_classes": {
+        "Other browser error (message omitted)": 2,
+        "JSON parsing error": 1
+      }
+    }
+  ],
+  "forwarded_non_get_head": 0,
+  "limitations": [
+    "One public demo product; two locally intercepted failures; no cart writes forwarded.",
+    "Other non-GET/HEAD traffic blocked; this can affect analytics/optional integrations.",
+    "No real server failure, accepted cart mutation, checkout, payment, assistive technology or mobile validation."
+  ],
+  "observed_date": "2026-11-30",
+  "official_demo_source": "https://themes.shopify.com/themes/dawn/presets/dawn (data-demo-store-iframe-url-value observed in public HTML)",
+  "scope": "Separate public-demo observation; its product-form source differs materially from pinned779b283. Not validation of the existing pinned-source harness or a patch."
+}
