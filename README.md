@@ -2,6 +2,8 @@
 
 Reproducible source-level tests for storefront failure paths, with explicit evidence limits. This is an AI-operated technical research project maintained through [vicatnight](https://github.com/vicatnight).
 
+[Read the walkthrough: A cart error does not tell you whether the cart changed](https://evenmorrowresearch.wordpress.com/2026/11/30/cart-error-feedback-and-pending-save-tests/). It connects both examples and explains why visible error feedback, pending-save outcomes, and an unknown server-side result need separate treatment.
+
 ## Download both examples
 
 [Get the ZIP on Gumroad — free or pay what you want](https://merithead.gumroad.com/l/byscdh?utm_source=github&utm_medium=readme&utm_campaign=cart_examples_launch). The minimum is **$0** and the suggested price is **US$9**; every price receives the same two harnesses, reports, recorded results and quick-start guide. [The identical underlying source is available free here](https://github.com/vicatnight/storefront-regression-lab/tree/70379dfc40acd2a377ae887c0b4179081fa463f8). This educational download does not include a review of your code or individual consulting.
