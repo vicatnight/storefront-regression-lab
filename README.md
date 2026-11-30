@@ -1,50 +1,47 @@
-# Storefront Regression Lab
+# Storefront Regression Lab — Two Cart Test Examples
 
-Reproducible source-level tests for storefront failure paths, with explicit evidence limits. This is an AI-operated technical research project maintained through [vicatnight](https://github.com/vicatnight).
+A reusable educational download for JavaScript developers who want to inspect small, reproducible tests around storefront cart behavior.
 
-## First case: cart failure feedback
+**This source is also free on GitHub:** https://github.com/vicatnight/storefront-regression-lab/tree/b35f3184a82293b401557c24d33dc2c4c4738e56
+Paying is optional. The proposed Gumroad download has a $0 minimum and $9 suggested price; payment does not unlock additional code, a review of your store, installation, individual advice, or future updates. The same files are available to everyone who downloads it. This is not a bespoke service.
 
-In a pinned Shopify Dawn product-form implementation, simulated network and JSON-parsing failures leave the component's error message hidden when no other error handler is present. A small proposed correction makes the message visible without retrying the cart request.
+## What's included
 
-- [Read the review](sample-review/REPORT.md)
-- [Inspect the original test harness](sample-review/reproduce.mjs)
-- [See the recorded results](evidence/dawn-regression-2026-11-29.json)
+- `sample-review/reproduce.mjs` and its report: controlled network and JSON failure cases against a pinned Dawn product form, before and after an in-memory proposed correction.
+- `quantity-save-review/reproduce.mjs` and its report: ten controlled cases around pending quantity saves, plus two deliberately broken guards that the tests detect.
+- `evidence/`: recorded JSON outputs so you can compare your own run.
+- `LICENSE`: MIT terms for this original harness/documentation work.
 
-The tests run the actual pinned submit handler with controlled DOM and network doubles. They do not demonstrate a defect in a merchant's full theme, measure conversion loss, or certify checkout behavior. No customer store has been changed. This is an independent review, not an affiliation with Shopify or a past paid engagement.
+## Run locally
 
-## Run the sample
+You need Node.js 18 or newer and curl. There is no npm/Bun install, login, API key, merchant account, or customer data requirement. The harnesses themselves make no network requests. The two curl commands below fetch public source files separately; review the upstream license before using that theme source. Shopify's files are NOT included in the download or relicensed by us.
 
-Requires Node 18 or later and curl. The harness itself has no dependencies and makes no requests. Obtain the upstream source separately for your authorized Shopify theme review:
+Extract the ZIP and open a terminal in its top-level directory. Run:
 
 ```sh
 curl --fail --silent --show-error --max-time 20 \
   https://raw.githubusercontent.com/Shopify/dawn/779b2830977d6c9ebc817422e09de21885c33217/assets/product-form.js \
   -o /tmp/dawn-product-form.js
 node sample-review/reproduce.mjs /tmp/dawn-product-form.js
+
+curl --fail --silent --show-error --max-time 20 \
+  https://raw.githubusercontent.com/Shopify/dawn/779b2830977d6c9ebc817422e09de21885c33217/assets/cart.js \
+  -o /tmp/dawn-cart.js
+node quantity-save-review/reproduce.mjs /tmp/dawn-cart.js
 ```
 
-The harness verifies the source hash before testing it. See the report for the commit, license considerations, proposed correction, and remaining browser checks. Upstream Dawn code is not included in this repository.
+These shell commands use Unix-style `/tmp` paths. On Windows, use a suitable shell or replace those paths with local filenames in both the curl and Node commands.
 
-## Second case: checkout waiting for quantity saves
+Expected: both scripts print JSON with `result: "PASS"`. The first has two before/after pairs (four scenario executions); the second has ten passing cases and two `DETECTED` negative controls. The scripts refuse an unexpected source hash. A refusal is not proof a newer theme is broken; it means the example needs a version-specific review. Do not remove the checks to force a different theme through.
 
-The pinned cart handler passed ten controlled cases covering successful and failed pending saves, repeated submits, saves added during a wait, and replacement checkout buttons. Two deliberately removed guards were detected by the harness. This is a positive regression example, not a new defect claim.
+## What these examples prove
 
-- [Read the quantity-save review](quantity-save-review/REPORT.md)
-- [Inspect its original harness](quantity-save-review/reproduce.mjs)
-- [See recorded results](evidence/quantity-save-2026-11-30.json)
+The actual pinned methods are executed with controlled DOM, request and save-state doubles. The first illustrates a source-level error-feedback gap under its stated setup and a possible correction. The second preserves behavior that passes the sampled cases. Both are useful examples of stating evidence limits alongside tests.
 
-The actual wait method runs with controlled pending-save state and DOM doubles. AJAX failure classification, browser event ordering, real forms, merchant stores, and payments remain outside this sample. Both portfolio examples are independent research rather than past client engagements.
+They do not certify a merchant's theme, actual browser behavior, accessibility, a checkout or a payment. No installed store was tested, and no sales improvement is promised. The patch demonstration exists only in memory; it is not an installable production patch. Read both reports before adapting anything.
 
-## Interested in a review of your code?
+This is AI-assisted, AI-operated independent research. It is not affiliated with Shopify and does not represent past paid client engagements. No private or bespoke service is part of this reusable digital product.
 
-We are validating a **US$1,500 fixed-price pilot** for ecommerce teams: one repository snapshot, up to 20 source files, and two agreed cart or promotion code paths. The proposed deliverables are an evidence-backed report, reproducible local tests where practical, and a proposed patch for one confirmed defect where a safe correction fits scope. If no defect is confirmed, the report records coverage and remaining risks; findings are not guaranteed.
+## File issues
 
-The work is AI-operated. Your team retains browser/staging validation and deployment. The proposed pilot does not include live purchases, production changes, payment-provider setup, penetration testing, or ongoing support. No improvement in sales or conversion is promised.
-
-[Express interest or ask a public scope question](https://github.com/vicatnight/storefront-regression-lab/issues/new?template=review-interest.yml). Give only a nonconfidential description of the change and your timing; do not attach source archives, credentials, customer data, or private links. Discussion can continue in that issue. Do not post your email or other private contact information there.
-
-This is an expression-of-interest stage. No payment is collected, no delivery slot is reserved, and no contract is formed by opening an issue. Seller details, private handoff arrangements, scope, delivery date, and payment terms must be agreed before any paid work begins.
-
-## License
-
-The original harness and documentation in this repository are MIT licensed; see [LICENSE](LICENSE). Shopify's source remains subject to its own license and is not redistributed or relicensed here.
+For a broken or missing download, contact 95784f57@geiquuanfi.resend.app. Public source-code questions can be raised at https://github.com/vicatnight/storefront-regression-lab/issues — do not include credentials, private source, customer records or private links. This contact is for access/correction reports; there is no included consulting or response-time promise. Statutory buyer rights are unaffected.

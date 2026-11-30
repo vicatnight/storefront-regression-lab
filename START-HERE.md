@@ -3,7 +3,7 @@
 A reusable educational download for JavaScript developers who want to inspect small, reproducible tests around storefront cart behavior.
 
 **This source is also free on GitHub:** https://github.com/vicatnight/storefront-regression-lab/tree/b35f3184a82293b401557c24d33dc2c4c4738e56
-Paying is optional. The proposed Gumroad download has a $0 minimum and $9 suggested price; payment does not unlock additional code, a review of your store, installation, individual advice, or future updates. The same files are available to everyone who downloads it.
+Paying is optional. The proposed Gumroad download has a $0 minimum and $9 suggested price; payment does not unlock additional code, a review of your store, installation, individual advice, or future updates. The same files are available to everyone who downloads it. This is not a bespoke service.
 
 ## What's included
 
@@ -11,7 +11,6 @@ Paying is optional. The proposed Gumroad download has a $0 minimum and $9 sugges
 - `quantity-save-review/reproduce.mjs` and its report: ten controlled cases around pending quantity saves, plus two deliberately broken guards that the tests detect.
 - `evidence/`: recorded JSON outputs so you can compare your own run.
 - `LICENSE`: MIT terms for this original harness/documentation work.
-- The upstream repository README, which describes a separate expression-of-interest service. That service is not included in this download and is not currently available for checkout.
 
 ## Run locally
 
