@@ -17,6 +17,20 @@ Before navigation, browser routing intercepted every non-GET/HEAD request and se
 
 The error wrapper existed, `hideErrors` was false, and `window.StandardEvents` was unavailable. Final snapshots followed loading/spinner completion and two animation frames. There was exactly one intercepted cart POST per case.
 
+## Technique walkthrough
+
+The useful pattern is to inject a specific client-visible failure, then inspect the component's completed state. This is an observation of one implementation, not a general-purpose test framework.
+
+1. **Install routing before navigation.** The script creates an isolated context with `service_workers='block'`, installs `context.route('**/*', intercept)`, and only then opens the page. Its handler distinguishes the intended cart POST by method, host and path. Every other non-GET/HEAD request is aborted; known checkout/account/cart-mutation paths are blocked even for GET. This avoids forwarding a cart change while probing its failure UI. Public reads and optional integrations still have the limits described below.
+
+2. **Choose the failure being investigated.** `route.abort('failed')` rejects the browser request. `route.fulfill(status=200, content_type='application/json', body='not-json')` instead gives the handler an HTTP-success response that fails JSON parsing. These exercise different promise-chain paths. Both responses are generated locally; they do not establish what a real server did. Do not automatically retry an ambiguous real cart write.
+
+3. **Count the intended request.** The script resets an interception counter for each case and requires exactly one matching cart POST. A missing interception could mean the action never ran; extra interceptions would invalidate the single-request observation. Neither should be silently accepted as a passing result.
+
+4. **Wait for this component's completion signal.** After one normal Add click, the script waits for the button's loading class to clear and its spinner to become hidden, then captures the error wrapper, message and button state. Those signals come from this component's handler; a different application needs its own meaningful completion condition. Two animation frames provide a supplementary observation point, **not a general guarantee that all UI or asynchronous work is stable**. The script does not assert that absence of this one message means absence of all possible feedback.
+
+5. **Record the source actually loaded.** The response listener hashes the public `product-form.js` bytes. Comparing that hash with the source-level report exposed a materially different implementation. Keep browser observations associated with their observed source; a matching project name or an asset-version query parameter is not proof of a matching Git commit.
+
 ## Source and limits
 
 Observed [public script](https://theme-dawn-demo.myshopify.com/cdn/shop/t/53/assets/product-form.js?v=82553749319723712671720118919): 3,490 bytes; SHA-256 `e4fa835ea6c10f6be8f69d39204753c8a61ca1121bb7264c2004ac9381da6b91`. Its catch logs the exception; it lacks pinned main's StandardEvents/deferred-update integration. Its correspondence to a Dawn release or Git commit is unknown. The asset-version value is not a release number. Upstream code is not included here.
