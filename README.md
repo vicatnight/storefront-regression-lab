@@ -45,6 +45,10 @@ The actual wait method runs with controlled pending-save state and DOM doubles. 
 
 A later [controlled local-browser follow-up](quantity-save-review/lifecycle/README.md) covers component removal/replacement, local HTTP responses and native submit events. It is separate from the published two-example ZIP.
 
+## Responsive header case study
+
+[When a loaded storefront logo renders at zero width](vendure-header-case/README.md) explains the proposed Vendure starter fix and publishes 30 recorded locale/viewport comparisons. It distinguishes image loading, geometry and control reachability, with explicit browser/account limits. This additional free case is separate from the two-example Gumroad ZIP.
+
 ## Interested in a review of your code?
 
 We are validating a **US$1,500 fixed-price pilot** for ecommerce teams: one repository snapshot, up to 20 source files, and two agreed cart or promotion code paths. The proposed deliverables are an evidence-backed report, reproducible local tests where practical, and a proposed patch for one confirmed defect where a safe correction fits scope. If no defect is confirmed, the report records coverage and remaining risks; findings are not guaranteed.
