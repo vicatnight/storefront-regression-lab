@@ -1,0 +1,1371 @@
+{
+  "source": {
+    "repository": "Shopify/dawn",
+    "commit": "779b2830977d6c9ebc817422e09de21885c33217",
+    "path": "assets/cart.js",
+    "sha256": "7c05002081c8c1622cf3e4ad15d361abe860822584e9c5d4a723cd579ed6bcba"
+  },
+  "run_start_utc": "2026-12-01T03:58:28.269Z",
+  "run_end_utc": "2026-12-01T03:58:29.881Z",
+  "environment": {
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/158.0.8127.88",
+      "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "jsVersion": "15.8.62.31"
+    },
+    "node": "v24.22.3",
+    "platform": "Linux x86_64",
+    "automation": "Browser Use CLI 1.0.9 against one isolated local Chrome; native AX-selected pointer clicks"
+  },
+  "baseline_pass_count": 4,
+  "negative_control_count": 1,
+  "negative_control_failure": "Only allowed_submit_count failed: replacement-success resumed0 instead of1",
+  "cases": [
+    {
+      "case": "connected-success",
+      "mutant": false,
+      "expected_allowed_submits": 1,
+      "actual_allowed_submits": 1,
+      "checks": {
+        "initial_submit_prevented": true,
+        "pending_before_release": true,
+        "allowed_submit_count": true,
+        "failure_counter": true,
+        "no_runtime_error": true,
+        "only_expected_cart_errors": true,
+        "cleaned_up": true,
+        "real_save_received_once": true,
+        "response_completed_once": true,
+        "page_resources_loopback": true
+      },
+      "before": {
+        "case": "connected-success",
+        "variant": "original",
+        "trace": [
+          {
+            "type": "modeled_base_connected",
+            "at": 44.5,
+            "id": "1"
+          },
+          {
+            "type": "subscribe",
+            "at": 44.5
+          },
+          {
+            "type": "mounted",
+            "at": 44.69999999925494,
+            "instance": 1
+          },
+          {
+            "type": "ready",
+            "at": 44.79999999701977
+          },
+          {
+            "type": "save_started",
+            "at": 349.69999999925494,
+            "pending": 1
+          },
+          {
+            "type": "modeled_debounce_flush",
+            "at": 358.0999999977648
+          },
+          {
+            "type": "submit_observed",
+            "at": 358.3999999985099
+          }
+        ],
+        "submits": [
+          {
+            "at": 358.3999999985099,
+            "prevented_by_cart": true,
+            "submitter": "checkout",
+            "instance": "1",
+            "isTrusted": true
+          }
+        ],
+        "errors": [],
+        "ready": true,
+        "pending": 1,
+        "waiting": true,
+        "failed": 0,
+        "connected_instances": 1,
+        "button_aria_disabled": "true"
+      },
+      "transitioned": {
+        "case": "connected-success",
+        "variant": "original",
+        "trace": [
+          {
+            "type": "modeled_base_connected",
+            "at": 44.5,
+            "id": "1"
+          },
+          {
+            "type": "subscribe",
+            "at": 44.5
+          },
+          {
+            "type": "mounted",
+            "at": 44.69999999925494,
+            "instance": 1
+          },
+          {
+            "type": "ready",
+            "at": 44.79999999701977
+          },
+          {
+            "type": "save_started",
+            "at": 349.69999999925494,
+            "pending": 1
+          },
+          {
+            "type": "modeled_debounce_flush",
+            "at": 358.0999999977648
+          },
+          {
+            "type": "submit_observed",
+            "at": 358.3999999985099
+          }
+        ],
+        "submits": [
+          {
+            "at": 358.3999999985099,
+            "prevented_by_cart": true,
+            "submitter": "checkout",
+            "instance": "1",
+            "isTrusted": true
+          }
+        ],
+        "errors": [],
+        "ready": true,
+        "pending": 1,
+        "waiting": true,
+        "failed": 0,
+        "connected_instances": 1,
+        "button_aria_disabled": "true"
+      },
+      "final": {
+        "case": "connected-success",
+        "variant": "original",
+        "trace": [
+          {
+            "type": "modeled_base_connected",
+            "at": 44.5,
+            "id": "1"
+          },
+          {
+            "type": "subscribe",
+            "at": 44.5
+          },
+          {
+            "type": "mounted",
+            "at": 44.69999999925494,
+            "instance": 1
+          },
+          {
+            "type": "ready",
+            "at": 44.79999999701977
+          },
+          {
+            "type": "save_started",
+            "at": 349.69999999925494,
+            "pending": 1
+          },
+          {
+            "type": "modeled_debounce_flush",
+            "at": 358.0999999977648
+          },
+          {
+            "type": "submit_observed",
+            "at": 358.3999999985099
+          },
+          {
+            "type": "publish_cart_update",
+            "at": 409.79999999701977
+          },
+          {
+            "type": "modeled_disable_loading",
+            "at": 410,
+            "connected": true
+          },
+          {
+            "type": "modeled_debounce_flush",
+            "at": 410
+          },
+          {
+            "type": "modeled_debounce_flush",
+            "at": 410.3999999985099
+          },
+          {
+            "type": "submit_observed",
+            "at": 410.3999999985099
+          }
+        ],
+        "submits": [
+          {
+            "at": 358.3999999985099,
+            "prevented_by_cart": true,
+            "submitter": "checkout",
+            "instance": "1",
+            "isTrusted": true
+          },
+          {
+            "at": 410.3999999985099,
+            "prevented_by_cart": false,
+            "submitter": "checkout",
+            "instance": "1",
+            "isTrusted": true
+          }
+        ],
+        "errors": [],
+        "ready": true,
+        "pending": 0,
+        "waiting": false,
+        "failed": 0,
+        "connected_instances": 1,
+        "button_aria_disabled": null
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:40385/fixture.js",
+          "initiatorType": "script"
+        },
+        {
+          "name": "http://127.0.0.1:40385/cart.js?mutant=0",
+          "initiatorType": "script"
+        },
+        {
+          "name": "http://127.0.0.1:40385/favicon.ico",
+          "initiatorType": "other"
+        },
+        {
+          "name": "http://127.0.0.1:40385/cart-change?case=connected-success",
+          "initiatorType": "fetch"
+        }
+      ],
+      "server_events": [
+        {
+          "at": "2026-12-01T03:58:28.269Z",
+          "type": "save_received",
+          "case": "connected-success",
+          "body": {
+            "line": 1,
+            "quantity": 2,
+            "sections": [],
+            "sections_url": "/"
+          }
+        },
+        {
+          "at": "2026-12-01T03:58:28.280Z",
+          "type": "release",
+          "case": "connected-success",
+          "status": 200
+        },
+        {
+          "at": "2026-12-01T03:58:28.280Z",
+          "type": "response_closed",
+          "case": "connected-success",
+          "completed": true
+        }
+      ]
+    },
+    {
+      "case": "removed-success",
+      "mutant": false,
+      "expected_allowed_submits": 0,
+      "actual_allowed_submits": 0,
+      "checks": {
+        "initial_submit_prevented": true,
+        "pending_before_release": true,
+        "allowed_submit_count": true,
+        "failure_counter": true,
+        "no_runtime_error": true,
+        "only_expected_cart_errors": true,
+        "cleaned_up": true,
+        "real_save_received_once": true,
+        "response_completed_once": true,
+        "page_resources_loopback": true
+      },
+      "before": {
+        "case": "removed-success",
+        "variant": "original",
+        "trace": [
+          {
+            "type": "modeled_base_connected",
+            "at": 15.400000002235174,
+            "id": "1"
+          },
+          {
+            "type": "subscribe",
+            "at": 15.699999999254942
+          },
+          {
+            "type": "mounted",
+            "at": 15.800000000745058,
+            "instance": 1
+          },
+          {
+            "type": "ready",
+            "at": 15.800000000745058
+          },
+          {
+            "type": "save_started",
+            "at": 323.80000000074506,
+            "pending": 1
+          },
+          {
+            "type": "modeled_debounce_flush",
+            "at": 331.4000000022352
+          },
+          {
+            "type": "submit_observed",
+            "at": 331.69999999925494
+          }
+        ],
+        "submits": [
+          {
+            "at": 331.4000000022352,
+            "prevented_by_cart": true,
+            "submitter": "checkout",
+            "instance": "1",
+            "isTrusted": true
+          }
+        ],
+        "errors": [],
+        "ready": true,
+        "pending": 1,
+        "waiting": true,
+        "failed": 0,
+        "connected_instances": 1,
+        "button_aria_disabled": "true"
+      },
+      "transitioned": {
+        "case": "removed-success",
+        "variant": "original",
+        "trace": [
+          {
+            "type": "modeled_base_connected",
+            "at": 15.400000002235174,
+            "id": "1"
+          },
+          {
+            "type": "subscribe",
+            "at": 15.699999999254942
+          },
+          {
+            "type": "mounted",
+            "at": 15.800000000745058,
+            "instance": 1
+          },
+          {
+            "type": "ready",
+            "at": 15.800000000745058
+          },
+          {
+            "type": "save_started",
+            "at": 323.80000000074506,
+            "pending": 1
+          },
+          {
+            "type": "modeled_debounce_flush",
+            "at": 331.4000000022352
+          },
+          {
+            "type": "submit_observed",
+            "at": 331.69999999925494
+          },
+          {
+            "type": "unsubscribe",
+            "at": 339.69999999925494
+          },
+          {
+            "type": "removed",
+            "at": 339.80000000074506,
+            "connected": false
+          }
+        ],
+        "submits": [
+          {
+            "at": 331.4000000022352,
+            "prevented_by_cart": true,
+            "submitter": "checkout",
+            "instance": "1",
+            "isTrusted": true
+          }
+        ],
+        "errors": [],
+        "ready": true,
+        "pending": 1,
+        "waiting": true,
+        "failed": 0,
+        "connected_instances": 0,
+        "button_aria_disabled": null
+      },
+      "final": {
+        "case": "removed-success",
+        "variant": "original",
+        "trace": [
+          {
+            "type": "modeled_base_connected",
+            "at": 15.400000002235174,
+            "id": "1"
+          },
+          {
+            "type": "subscribe",
+            "at": 15.699999999254942
+          },
+          {
+            "type": "mounted",
+            "at": 15.800000000745058,
+            "instance": 1
+          },
+          {
+            "type": "ready",
+            "at": 15.800000000745058
+          },
+          {
+            "type": "save_started",
+            "at": 323.80000000074506,
+            "pending": 1
+          },
+          {
+            "type": "modeled_debounce_flush",
+            "at": 331.4000000022352
+          },
+          {
+            "type": "submit_observed",
+            "at": 331.69999999925494
+          },
+          {
+            "type": "unsubscribe",
+            "at": 339.69999999925494
+          },
+          {
+            "type": "removed",
+            "at": 339.80000000074506,
+            "connected": false
+          },
+          {
+            "type": "publish_cart_update",
+            "at": 391.1000000014901
+          },
+          {
+            "type": "modeled_disable_loading",
+            "at": 391.19999999925494,
+            "connected": false
+          },
+          {
+            "type": "modeled_debounce_flush",
+            "at": 391.19999999925494
+          }
+        ],
+        "submits": [
+          {
+            "at": 331.4000000022352,
+            "prevented_by_cart": true,
+            "submitter": "checkout",
+            "instance": "1",
+            "isTrusted": true
+          }
+        ],
+        "errors": [],
+        "ready": true,
+        "pending": 0,
+        "waiting": false,
+        "failed": 0,
+        "connected_instances": 0,
+        "button_aria_disabled": null
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:40385/fixture.js",
+          "initiatorType": "script"
+        },
+        {
+          "name": "http://127.0.0.1:40385/cart.js?mutant=0",
+          "initiatorType": "script"
+        },
+        {
+          "name": "http://127.0.0.1:40385/cart-change?case=removed-success",
+          "initiatorType": "fetch"
+        }
+      ],
+      "server_events": [
+        {
+          "at": "2026-12-01T03:58:28.662Z",
+          "type": "save_received",
+          "case": "removed-success",
+          "body": {
+            "line": 1,
+            "quantity": 2,
+            "sections": [],
+            "sections_url": "/"
+          }
+        },
+        {
+          "at": "2026-12-01T03:58:28.679Z",
+          "type": "release",
+          "case": "removed-success",
+          "status": 200
+        },
+        {
+          "at": "2026-12-01T03:58:28.680Z",
+          "type": "response_closed",
+          "case": "removed-success",
+          "completed": true
+        }
+      ]
+    },
+    {
+      "case": "replaced-success",
+      "mutant": false,
+      "expected_allowed_submits": 1,
+      "actual_allowed_submits": 1,
+      "checks": {
+        "initial_submit_prevented": true,
+        "pending_before_release": true,
+        "allowed_submit_count": true,
+        "failure_counter": true,
+        "no_runtime_error": true,
+        "only_expected_cart_errors": true,
+        "cleaned_up": true,
+        "real_save_received_once": true,
+        "response_completed_once": true,
+        "page_resources_loopback": true
+      },
+      "before": {
+        "case": "replaced-success",
+        "variant": "original",
+        "trace": [
+          {
+            "type": "modeled_base_connected",
+            "at": 15.199999999254942,
+            "id": "1"
+          },
+          {
+            "type": "subscribe",
+            "at": 16
+          },
+          {
+            "type": "mounted",
+            "at": 16.100000001490116,
+            "instance": 1
+          },
+          {
+            "type": "ready",
+            "at": 16.100000001490116
+          },
+          {
+            "type": "save_started",
+            "at": 319.9000000022352,
+            "pending": 1
+          },
+          {
+            "type": "modeled_debounce_flush",
+            "at": 328.1000000014901
+          },
+          {
+            "type": "submit_observed",
+            "at": 328.19999999925494
+          }
+        ],
+        "submits": [
+          {
+            "at": 328.19999999925494,
+            "prevented_by_cart": true,
+            "submitter": "checkout",
+            "instance": "1",
+            "isTrusted": true
+          }
+        ],
+        "errors": [],
+        "ready": true,
+        "pending": 1,
+        "waiting": true,
+        "failed": 0,
+        "connected_instances": 1,
+        "button_aria_disabled": "true"
+      },
+      "transitioned": {
+        "case": "replaced-success",
+        "variant": "original",
+        "trace": [
+          {
+            "type": "modeled_base_connected",
+            "at": 15.199999999254942,
+            "id": "1"
+          },
+          {
+            "type": "subscribe",
+            "at": 16
+          },
+          {
+            "type": "mounted",
+            "at": 16.100000001490116,
+            "instance": 1
+          },
+          {
+            "type": "ready",
+            "at": 16.100000001490116
+          },
+          {
+            "type": "save_started",
+            "at": 319.9000000022352,
+            "pending": 1
+          },
+          {
+            "type": "modeled_debounce_flush",
+            "at": 328.1000000014901
+          },
+          {
+            "type": "submit_observed",
+            "at": 328.19999999925494
+          },
+          {
+            "type": "unsubscribe",
+            "at": 336.4000000022352
+          },
+          {
+            "type": "modeled_base_connected",
+            "at": 336.5,
+            "id": "2"
+          },
+          {
+            "type": "subscribe",
+            "at": 336.5
+          },
+          {
+            "type": "mounted",
+            "at": 336.5,
+            "instance": 2
+          },
+          {
+            "type": "replaced",
+            "at": 336.5
+          }
+        ],
+        "submits": [
+          {
+            "at": 328.19999999925494,
+            "prevented_by_cart": true,
+            "submitter": "checkout",
+            "instance": "1",
+            "isTrusted": true
+          }
+        ],
+        "errors": [],
+        "ready": true,
+        "pending": 1,
+        "waiting": true,
+        "failed": 0,
+        "connected_instances": 1,
+        "button_aria_disabled": null
+      },
+      "final": {
+        "case": "replaced-success",
+        "variant": "original",
+        "trace": [
+          {
+            "type": "modeled_base_connected",
+            "at": 15.199999999254942,
+            "id": "1"
+          },
+          {
+            "type": "subscribe",
+            "at": 16
+          },
+          {
+            "type": "mounted",
+            "at": 16.100000001490116,
+            "instance": 1
+          },
+          {
+            "type": "ready",
+            "at": 16.100000001490116
+          },
+          {
+            "type": "save_started",
+            "at": 319.9000000022352,
+            "pending": 1
+          },
+          {
+            "type": "modeled_debounce_flush",
+            "at": 328.1000000014901
+          },
+          {
+            "type": "submit_observed",
+            "at": 328.19999999925494
+          },
+          {
+            "type": "unsubscribe",
+            "at": 336.4000000022352
+          },
+          {
+            "type": "modeled_base_connected",
+            "at": 336.5,
+            "id": "2"
+          },
+          {
+            "type": "subscribe",
+            "at": 336.5
+          },
+          {
+            "type": "mounted",
+            "at": 336.5,
+            "instance": 2
+          },
+          {
+            "type": "replaced",
+            "at": 336.5
+          },
+          {
+            "type": "publish_cart_update",
+            "at": 387.80000000074506
+          },
+          {
+            "type": "modeled_disable_loading",
+            "at": 387.80000000074506,
+            "connected": false
+          },
+          {
+            "type": "modeled_debounce_flush",
+            "at": 387.80000000074506
+          },
+          {
+            "type": "modeled_debounce_flush",
+            "at": 388.30000000074506
+          },
+          {
+            "type": "submit_observed",
+            "at": 388.4000000022352
+          }
+        ],
+        "submits": [
+          {
+            "at": 328.19999999925494,
+            "prevented_by_cart": true,
+            "submitter": "checkout",
+            "instance": "1",
+            "isTrusted": true
+          },
+          {
+            "at": 388.30000000074506,
+            "prevented_by_cart": false,
+            "submitter": "checkout",
+            "instance": "2",
+            "isTrusted": true
+          }
+        ],
+        "errors": [],
+        "ready": true,
+        "pending": 0,
+        "waiting": false,
+        "failed": 0,
+        "connected_instances": 1,
+        "button_aria_disabled": null
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:40385/fixture.js",
+          "initiatorType": "script"
+        },
+        {
+          "name": "http://127.0.0.1:40385/cart.js?mutant=0",
+          "initiatorType": "script"
+        },
+        {
+          "name": "http://127.0.0.1:40385/cart-change?case=replaced-success",
+          "initiatorType": "fetch"
+        }
+      ],
+      "server_events": [
+        {
+          "at": "2026-12-01T03:58:29.059Z",
+          "type": "save_received",
+          "case": "replaced-success",
+          "body": {
+            "line": 1,
+            "quantity": 2,
+            "sections": [],
+            "sections_url": "/"
+          }
+        },
+        {
+          "at": "2026-12-01T03:58:29.077Z",
+          "type": "release",
+          "case": "replaced-success",
+          "status": 200
+        },
+        {
+          "at": "2026-12-01T03:58:29.077Z",
+          "type": "response_closed",
+          "case": "replaced-success",
+          "completed": true
+        }
+      ]
+    },
+    {
+      "case": "replaced-rejection",
+      "mutant": false,
+      "expected_allowed_submits": 0,
+      "actual_allowed_submits": 0,
+      "checks": {
+        "initial_submit_prevented": true,
+        "pending_before_release": true,
+        "allowed_submit_count": true,
+        "failure_counter": true,
+        "no_runtime_error": true,
+        "only_expected_cart_errors": true,
+        "cleaned_up": true,
+        "real_save_received_once": true,
+        "response_completed_once": true,
+        "page_resources_loopback": true
+      },
+      "before": {
+        "case": "replaced-rejection",
+        "variant": "original",
+        "trace": [
+          {
+            "type": "modeled_base_connected",
+            "at": 13.800000000745058,
+            "id": "1"
+          },
+          {
+            "type": "subscribe",
+            "at": 13.899999998509884
+          },
+          {
+            "type": "mounted",
+            "at": 13.899999998509884,
+            "instance": 1
+          },
+          {
+            "type": "ready",
+            "at": 14
+          },
+          {
+            "type": "save_started",
+            "at": 325.19999999925494,
+            "pending": 1
+          },
+          {
+            "type": "modeled_debounce_flush",
+            "at": 332.5999999977648
+          },
+          {
+            "type": "submit_observed",
+            "at": 332.69999999925494
+          }
+        ],
+        "submits": [
+          {
+            "at": 332.5999999977648,
+            "prevented_by_cart": true,
+            "submitter": "checkout",
+            "instance": "1",
+            "isTrusted": true
+          }
+        ],
+        "errors": [],
+        "ready": true,
+        "pending": 1,
+        "waiting": true,
+        "failed": 0,
+        "connected_instances": 1,
+        "button_aria_disabled": "true"
+      },
+      "transitioned": {
+        "case": "replaced-rejection",
+        "variant": "original",
+        "trace": [
+          {
+            "type": "modeled_base_connected",
+            "at": 13.800000000745058,
+            "id": "1"
+          },
+          {
+            "type": "subscribe",
+            "at": 13.899999998509884
+          },
+          {
+            "type": "mounted",
+            "at": 13.899999998509884,
+            "instance": 1
+          },
+          {
+            "type": "ready",
+            "at": 14
+          },
+          {
+            "type": "save_started",
+            "at": 325.19999999925494,
+            "pending": 1
+          },
+          {
+            "type": "modeled_debounce_flush",
+            "at": 332.5999999977648
+          },
+          {
+            "type": "submit_observed",
+            "at": 332.69999999925494
+          },
+          {
+            "type": "unsubscribe",
+            "at": 341.5999999977648
+          },
+          {
+            "type": "modeled_base_connected",
+            "at": 341.5999999977648,
+            "id": "2"
+          },
+          {
+            "type": "subscribe",
+            "at": 341.5999999977648
+          },
+          {
+            "type": "mounted",
+            "at": 341.5999999977648,
+            "instance": 2
+          },
+          {
+            "type": "replaced",
+            "at": 341.5999999977648
+          }
+        ],
+        "submits": [
+          {
+            "at": 332.5999999977648,
+            "prevented_by_cart": true,
+            "submitter": "checkout",
+            "instance": "1",
+            "isTrusted": true
+          }
+        ],
+        "errors": [],
+        "ready": true,
+        "pending": 1,
+        "waiting": true,
+        "failed": 0,
+        "connected_instances": 1,
+        "button_aria_disabled": null
+      },
+      "final": {
+        "case": "replaced-rejection",
+        "variant": "original",
+        "trace": [
+          {
+            "type": "modeled_base_connected",
+            "at": 13.800000000745058,
+            "id": "1"
+          },
+          {
+            "type": "subscribe",
+            "at": 13.899999998509884
+          },
+          {
+            "type": "mounted",
+            "at": 13.899999998509884,
+            "instance": 1
+          },
+          {
+            "type": "ready",
+            "at": 14
+          },
+          {
+            "type": "save_started",
+            "at": 325.19999999925494,
+            "pending": 1
+          },
+          {
+            "type": "modeled_debounce_flush",
+            "at": 332.5999999977648
+          },
+          {
+            "type": "submit_observed",
+            "at": 332.69999999925494
+          },
+          {
+            "type": "unsubscribe",
+            "at": 341.5999999977648
+          },
+          {
+            "type": "modeled_base_connected",
+            "at": 341.5999999977648,
+            "id": "2"
+          },
+          {
+            "type": "subscribe",
+            "at": 341.5999999977648
+          },
+          {
+            "type": "mounted",
+            "at": 341.5999999977648,
+            "instance": 2
+          },
+          {
+            "type": "replaced",
+            "at": 341.5999999977648
+          },
+          {
+            "type": "cart_error",
+            "at": 394.0999999977648,
+            "message": "Controlled fixture rejection",
+            "code": "INVALID"
+          },
+          {
+            "type": "publish_cart_update",
+            "at": 394.19999999925494
+          },
+          {
+            "type": "modeled_disable_loading",
+            "at": 394.19999999925494,
+            "connected": false
+          },
+          {
+            "type": "modeled_debounce_flush",
+            "at": 394.19999999925494
+          }
+        ],
+        "submits": [
+          {
+            "at": 332.5999999977648,
+            "prevented_by_cart": true,
+            "submitter": "checkout",
+            "instance": "1",
+            "isTrusted": true
+          }
+        ],
+        "errors": [],
+        "ready": true,
+        "pending": 0,
+        "waiting": false,
+        "failed": 1,
+        "connected_instances": 1,
+        "button_aria_disabled": null
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:40385/fixture.js",
+          "initiatorType": "script"
+        },
+        {
+          "name": "http://127.0.0.1:40385/cart.js?mutant=0",
+          "initiatorType": "script"
+        },
+        {
+          "name": "http://127.0.0.1:40385/cart-change?case=replaced-rejection",
+          "initiatorType": "fetch"
+        }
+      ],
+      "server_events": [
+        {
+          "at": "2026-12-01T03:58:29.461Z",
+          "type": "save_received",
+          "case": "replaced-rejection",
+          "body": {
+            "line": 1,
+            "quantity": 2,
+            "sections": [],
+            "sections_url": "/"
+          }
+        },
+        {
+          "at": "2026-12-01T03:58:29.479Z",
+          "type": "release",
+          "case": "replaced-rejection",
+          "status": 422
+        },
+        {
+          "at": "2026-12-01T03:58:29.480Z",
+          "type": "response_closed",
+          "case": "replaced-rejection",
+          "completed": true
+        }
+      ]
+    },
+    {
+      "case": "mutant-replaced-success",
+      "mutant": true,
+      "expected_allowed_submits": 1,
+      "actual_allowed_submits": 0,
+      "checks": {
+        "initial_submit_prevented": true,
+        "pending_before_release": true,
+        "allowed_submit_count": false,
+        "failure_counter": true,
+        "no_runtime_error": true,
+        "only_expected_cart_errors": true,
+        "cleaned_up": true,
+        "real_save_received_once": true,
+        "response_completed_once": true,
+        "page_resources_loopback": true
+      },
+      "before": {
+        "case": "mutant-replaced-success",
+        "variant": "blanket_disconnect_guard",
+        "trace": [
+          {
+            "type": "modeled_base_connected",
+            "at": 15.899999998509884,
+            "id": "1"
+          },
+          {
+            "type": "subscribe",
+            "at": 15.899999998509884
+          },
+          {
+            "type": "mounted",
+            "at": 16,
+            "instance": 1
+          },
+          {
+            "type": "ready",
+            "at": 16
+          },
+          {
+            "type": "save_started",
+            "at": 323.5,
+            "pending": 1
+          },
+          {
+            "type": "modeled_debounce_flush",
+            "at": 331.69999999925494
+          },
+          {
+            "type": "submit_observed",
+            "at": 331.79999999701977
+          }
+        ],
+        "submits": [
+          {
+            "at": 331.69999999925494,
+            "prevented_by_cart": true,
+            "submitter": "checkout",
+            "instance": "1",
+            "isTrusted": true
+          }
+        ],
+        "errors": [],
+        "ready": true,
+        "pending": 1,
+        "waiting": true,
+        "failed": 0,
+        "connected_instances": 1,
+        "button_aria_disabled": "true"
+      },
+      "transitioned": {
+        "case": "mutant-replaced-success",
+        "variant": "blanket_disconnect_guard",
+        "trace": [
+          {
+            "type": "modeled_base_connected",
+            "at": 15.899999998509884,
+            "id": "1"
+          },
+          {
+            "type": "subscribe",
+            "at": 15.899999998509884
+          },
+          {
+            "type": "mounted",
+            "at": 16,
+            "instance": 1
+          },
+          {
+            "type": "ready",
+            "at": 16
+          },
+          {
+            "type": "save_started",
+            "at": 323.5,
+            "pending": 1
+          },
+          {
+            "type": "modeled_debounce_flush",
+            "at": 331.69999999925494
+          },
+          {
+            "type": "submit_observed",
+            "at": 331.79999999701977
+          },
+          {
+            "type": "unsubscribe",
+            "at": 340.3999999985099
+          },
+          {
+            "type": "modeled_base_connected",
+            "at": 340.5,
+            "id": "2"
+          },
+          {
+            "type": "subscribe",
+            "at": 340.5
+          },
+          {
+            "type": "mounted",
+            "at": 340.5999999977648,
+            "instance": 2
+          },
+          {
+            "type": "replaced",
+            "at": 340.5999999977648
+          }
+        ],
+        "submits": [
+          {
+            "at": 331.69999999925494,
+            "prevented_by_cart": true,
+            "submitter": "checkout",
+            "instance": "1",
+            "isTrusted": true
+          }
+        ],
+        "errors": [],
+        "ready": true,
+        "pending": 1,
+        "waiting": true,
+        "failed": 0,
+        "connected_instances": 1,
+        "button_aria_disabled": null
+      },
+      "final": {
+        "case": "mutant-replaced-success",
+        "variant": "blanket_disconnect_guard",
+        "trace": [
+          {
+            "type": "modeled_base_connected",
+            "at": 15.899999998509884,
+            "id": "1"
+          },
+          {
+            "type": "subscribe",
+            "at": 15.899999998509884
+          },
+          {
+            "type": "mounted",
+            "at": 16,
+            "instance": 1
+          },
+          {
+            "type": "ready",
+            "at": 16
+          },
+          {
+            "type": "save_started",
+            "at": 323.5,
+            "pending": 1
+          },
+          {
+            "type": "modeled_debounce_flush",
+            "at": 331.69999999925494
+          },
+          {
+            "type": "submit_observed",
+            "at": 331.79999999701977
+          },
+          {
+            "type": "unsubscribe",
+            "at": 340.3999999985099
+          },
+          {
+            "type": "modeled_base_connected",
+            "at": 340.5,
+            "id": "2"
+          },
+          {
+            "type": "subscribe",
+            "at": 340.5
+          },
+          {
+            "type": "mounted",
+            "at": 340.5999999977648,
+            "instance": 2
+          },
+          {
+            "type": "replaced",
+            "at": 340.5999999977648
+          },
+          {
+            "type": "publish_cart_update",
+            "at": 392.0999999977648
+          },
+          {
+            "type": "modeled_disable_loading",
+            "at": 392.19999999925494,
+            "connected": false
+          },
+          {
+            "type": "modeled_debounce_flush",
+            "at": 392.19999999925494
+          }
+        ],
+        "submits": [
+          {
+            "at": 331.69999999925494,
+            "prevented_by_cart": true,
+            "submitter": "checkout",
+            "instance": "1",
+            "isTrusted": true
+          }
+        ],
+        "errors": [],
+        "ready": true,
+        "pending": 0,
+        "waiting": false,
+        "failed": 0,
+        "connected_instances": 1,
+        "button_aria_disabled": null
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:40385/fixture.js",
+          "initiatorType": "script"
+        },
+        {
+          "name": "http://127.0.0.1:40385/cart.js?mutant=1",
+          "initiatorType": "script"
+        },
+        {
+          "name": "http://127.0.0.1:40385/cart-change?case=mutant-replaced-success",
+          "initiatorType": "fetch"
+        }
+      ],
+      "server_events": [
+        {
+          "at": "2026-12-01T03:58:29.863Z",
+          "type": "save_received",
+          "case": "mutant-replaced-success",
+          "body": {
+            "line": 1,
+            "quantity": 2,
+            "sections": [],
+            "sections_url": "/"
+          }
+        },
+        {
+          "at": "2026-12-01T03:58:29.881Z",
+          "type": "release",
+          "case": "mutant-replaced-success",
+          "status": 200
+        },
+        {
+          "at": "2026-12-01T03:58:29.881Z",
+          "type": "response_closed",
+          "case": "mutant-replaced-success",
+          "completed": true
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Modeled StandardEvents HTMLElement base, subscribe/publish, deterministic debounce and performance helpers.",
+    "Presentation/loading/live-region helpers are no-ops and getSectionsToRender returns an empty list.",
+    "No standard deferred-event subscribers; INVALID records an error-method call, not an emitted CartErrorEvent.",
+    "Submit observer records prevention then prevents navigation; no checkout request or payment occurs.",
+    "Old-instance debounce attribution follows source/control flow; flush records do not carry instance IDs.",
+    "Final snapshots do not inspect aria-disabled on the detached original button.",
+    "One controlled Chrome run per scenario, no human validation, merchant-store claim or new defect claim."
+  ]
+}

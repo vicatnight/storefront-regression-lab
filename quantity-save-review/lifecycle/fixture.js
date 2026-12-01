@@ -1,0 +1,31 @@
+const params=new URLSearchParams(location.search);const caseId=params.get('case');
+window.evidence={case:caseId,variant:params.get('mutant')==='1'?'blanket_disconnect_guard':'original',trace:[],submits:[],errors:[],ready:false};
+const note=(type,extra={})=>{evidence.trace.push({type,at:performance.now(),...extra});document.querySelector('#status').textContent=JSON.stringify(evidence,null,2);};
+window.addEventListener('error',e=>evidence.errors.push({type:'error',message:e.message}));
+window.addEventListener('unhandledrejection',e=>evidence.errors.push({type:'unhandledrejection',message:String(e.reason)}));
+const originalConsoleError=console.error;console.error=(...args)=>{evidence.errors.push({type:'console',message:args.map(String).join(' ')});originalConsoleError(...args);};
+window.StandardEvents={createViewEventElement:Base=>class extends Base{connectedCallback(){note('modeled_base_connected',{id:this.dataset.instance});}}};
+window.ON_CHANGE_DEBOUNCE_TIMER=300;
+window.debounce=fn=>{const d=()=>{};d.flush=()=>note('modeled_debounce_flush');return d;};
+window.PUB_SUB_EVENTS={cartUpdate:'cart-update'};
+window.subscribe=()=>{note('subscribe');return()=>note('unsubscribe');};window.publish=()=>note('publish_cart_update');
+window.CartPerformance={createStartingMarker:()=>0,measure:(_,fn)=>fn(),measureFromMarker:()=>{}};
+window.routes={cart_change_url:'/cart-change?case='+encodeURIComponent(caseId)};
+window.fetchConfig=()=>({method:'POST',headers:{'Content-Type':'application/json'}});
+window.cartStrings={error:'Controlled presentation error',quantityError:'Expected [quantity]'};
+document.addEventListener('submit',e=>{evidence.submits.push({at:performance.now(),prevented_by_cart:e.defaultPrevented,submitter:e.submitter?.id,instance:e.target.closest('cart-items')?.dataset.instance,isTrusted:e.isTrusted});e.preventDefault();note('submit_observed');});
+document.querySelector('#mode').textContent=caseId+' / '+evidence.variant;
+const script=document.createElement('script');script.src='/cart.js?mutant='+(params.get('mutant')==='1'?'1':'0');
+script.onload=()=>{
+ const C=customElements.get('cart-items');
+ const originalCartError=C.prototype.dispatchCartErrorEvent;C.prototype.dispatchCartErrorEvent=function(message,code){note('cart_error',{message,code});return originalCartError.call(this,message,code);};
+ C.prototype.enableLoading=function(){};C.prototype.disableLoading=function(){note('modeled_disable_loading',{connected:this.isConnected});};C.prototype.updateLiveRegions=function(){};C.prototype.getSectionsToRender=function(){return[];};
+ let generation=0;
+ function mount(){generation++;const root=document.createElement('cart-items');root.dataset.instance=String(generation);root.innerHTML='<form action="/checkout" method="post"><div class="cart-item"><input id="Quantity-1" value="1" type="number"></div><button id="checkout" type="submit">Check out</button></form>';document.querySelector('#mount').replaceChildren(root);root.querySelector('input').value='2';note('mounted',{instance:generation});return root;}
+ let root=mount();
+ document.querySelector('#begin').onclick=()=>{const input=root.querySelector('input');root.updateQuantity(1,2,{currentTarget:input});note('save_started',{pending:C.pendingQuantitySaves.size});};
+ document.querySelector('#remove').onclick=()=>{root.remove();note('removed',{connected:root.isConnected});};
+ document.querySelector('#replace').onclick=()=>{root=mount();note('replaced');};
+ window.snapshot=()=>({...structuredClone(evidence),pending:C.pendingQuantitySaves.size,waiting:C.waitingForQuantitySave,failed:C.failedQuantitySaves,connected_instances:document.querySelectorAll('cart-items').length,button_aria_disabled:document.querySelector('#checkout')?.getAttribute('aria-disabled')??null});
+ evidence.ready=true;note('ready');
+};document.head.append(script);

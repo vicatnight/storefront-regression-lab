@@ -43,6 +43,8 @@ The pinned cart handler passed ten controlled cases covering successful and fail
 
 The actual wait method runs with controlled pending-save state and DOM doubles. AJAX failure classification, browser event ordering, real forms, merchant stores, and payments remain outside this sample. Both portfolio examples are independent research rather than past client engagements.
 
+A later [controlled local-browser follow-up](quantity-save-review/lifecycle/README.md) covers component removal/replacement, local HTTP responses and native submit events. It is separate from the published two-example ZIP.
+
 ## Interested in a review of your code?
 
 We are validating a **US$1,500 fixed-price pilot** for ecommerce teams: one repository snapshot, up to 20 source files, and two agreed cart or promotion code paths. The proposed deliverables are an evidence-backed report, reproducible local tests where practical, and a proposed patch for one confirmed defect where a safe correction fits scope. If no defect is confirmed, the report records coverage and remaining risks; findings are not guaranteed.
